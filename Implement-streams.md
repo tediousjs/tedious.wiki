@@ -51,3 +51,55 @@ exports.callProc = function(params, callback){
   }
 }
 ```
+
+then you can consume that stream and pipe it to formatters, handlers, and eventually response like so:
+```javascript
+ted = require('myTediousProvider')
+someHandler = require('handlerModule1')
+anotherHandler = require('handlerModule2')
+ted.callProc(options)
+  .pipe(someHandler)
+  .pipe(anotherHandler({whatIsThis:'a parameter passed to the constructor of "another handler"'}))
+  .pipe(res)
+
+```
+
+handler modules are coded like this:
+```javascript
+var Stream = require('stream')
+function renameFieldToID(row,name){
+  if(!(row instanceof Array)){
+    row = [row]
+  }
+  var lowerName = name.toLowerCase()
+
+  for(var i = 0; i < row.length; i++){
+    if(row[i].metadata.colName.toLowerCase() == lowerName){
+      row[i].metadata.colName = 'id'
+    }
+  }
+}
+module.exports = function(params){
+
+  var s = new Stream
+  s.readable = true
+  s.writable = true
+  s.write = function (row) {
+    var rowObject = JSON.parse(row)
+    renameFieldToID(rowObject,params.name)
+    s.emit('data', JSON.stringify(rowObject))
+  }
+  s.end = function (row) {
+    if(row){
+      s.write(row)
+    }
+    s.writable = false
+    s.emit('end')
+  }
+  s.destroy = function(){
+    s.writable = false
+    s.emit('end')
+  }
+  return s
+}
+```
