@@ -47,7 +47,7 @@ exports.callProc = function(params, callback){
     return s
   }
   catch(err){
-    console.log(err,'caa-api-2.lib.data.tedious.tediousDataStream.callProc.catch error ')
+    //handle error
   }
 }
 ```
