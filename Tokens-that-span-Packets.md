@@ -34,4 +34,4 @@ When another packet is received, the processing for the token is tried again.
 
 This a somewhat ugly approach, but it's a not too unreasonable compromise between the first two approaches.
 It's the one currently used by tedious.
-[token-stream-parser.coffer](https://github.com/pekim/tedious/blob/master/src/token/token-stream-parser.coffee)
+(See [token-stream-parser.coffer](https://github.com/pekim/tedious/blob/master/src/token/token-stream-parser.coffee).)
