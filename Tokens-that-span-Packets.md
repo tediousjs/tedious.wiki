@@ -35,3 +35,9 @@ When another packet is received, the processing for the token is tried again.
 This a somewhat ugly approach, but it's a not too unreasonable compromise between the first two approaches.
 It's the one currently used by tedious.
 (See [token-stream-parser.coffer](https://github.com/pekim/tedious/blob/master/src/token/token-stream-parser.coffee).)
+
+It could be improved by removing the exception throwing and catching.
+Instead of throwing an error when there is not enough data left in the buffer, the return value from the ```read...``` functions in [readable-tracking-buffer.coffee](https://github.com/pekim/tedious/blob/master/src/tracking-buffer/readable-tracking-buffer.coffee) could indicate this by being ```null```.
+Each of the callers of these functions would have to check the return value for null, and return null to their caller, and so on.
+This would affect a lot of functions across several files, all the way from [readable-tracking-buffer.coffee](https://github.com/pekim/tedious/blob/master/src/tracking-buffer/readable-tracking-buffer.coffee), through all token parsing, right the way back to [token-stream-parser.coffee](https://github.com/pekim/tedious/blob/master/src/token/token-stream-parser.coffee).
+If any of the affected functions currently support a return value of ```null``` then a slight refinement to the strategy might be required.
