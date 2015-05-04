@@ -1,8 +1,7 @@
-generic-pool (npm install generic-pool works great
+generic-pool (`npm install generic-pool`) works great
 
 use the following pattern:
 ```javascript
-
 var Connection = require('tedious').Connection
 var Request = require('tedious').Request
 
@@ -19,27 +18,24 @@ var pool = poolApi.Pool({
   min: poolConfig.min,
   idleTimeoutMillis: poolConfig.idleTimeoutMillis,
   create: function(callback) {
-    try{
-      new Connection(tediousConfig).on('connect',function(err){
-        if(err){
+    try {
+      new Connection(tediousConfig).on('connect', function(err) {
+        if(err) {
           console.log(err)
         }
-        else{
+        else {
           callback(err,this)
         }
       })
     }
-    catch(err){
+    catch(err) {
       console.log(err)
     }
   },
   destroy: function(conn) {
-    conn.close();
+    conn.close()
   }
-
 })
-
-
 ```
 
 where poolConfig looks like:
@@ -49,6 +45,5 @@ where poolConfig looks like:
   "max": 100,
   "min": 2,
   "idleTimeoutMillis": 30000
-
 }
 ```
