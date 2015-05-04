@@ -23,13 +23,12 @@ var pool = poolApi.Pool({
         if(err) {
           console.log(err)
         }
-        else {
-          callback(err,this)
-        }
+        callback(err, this)
       })
     }
     catch(err) {
       console.log(err)
+      callback(err)
     }
   },
   destroy: function(conn) {
