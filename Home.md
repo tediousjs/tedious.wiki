@@ -7,3 +7,7 @@ How To
 
 Internals
 * [[Tokens that span Packets]]
+
+Documentation link
+
+* [http://tediousjs.github.io/tedious/](http://tediousjs.github.io/tedious/)
