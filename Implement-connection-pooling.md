@@ -12,29 +12,29 @@ var tediousConfig = require('./tediousConfig.json')
 
 var poolApi = require('generic-pool')
 var poolConfig = require('./poolConfig.json')  
-var pool = poolApi.Pool({
-  name: poolConfig.name,
-  max: poolConfig.max,
-  min: poolConfig.min,
-  idleTimeoutMillis: poolConfig.idleTimeoutMillis,
-  create: function(callback) {
-    try {
-      new Connection(tediousConfig).on('connect', function(err) {
-        if(err) {
-          console.log(err)
-        }
-        callback(err, this)
-      })
+var poolFactory = {
+  create: function() {
+    return new Promise(function(resolve, reject) {
+      try {
+        new Connection(tediousConfig).on('connect', function(err) {
+          if(err) {
+            console.log(err)
+            return reject(err)
+          }
+          resolve(this)
+        })
     }
     catch(err) {
       console.log(err)
-      callback(err)
+      reject(err)
     }
   },
   destroy: function(conn) {
-    conn.close()
+    return Promise.resolve(conn.close())
   }
-})
+}
+
+var pool = poolApi.createPool(poolFactory, poolConfig);
 ```
 
 where poolConfig looks like:
